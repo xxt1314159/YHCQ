@@ -1,0 +1,39 @@
+{
+    "ClickShopNpc": {
+        "recognition": "TemplateMatch",
+        "template": "llh2.png",
+        "threshold": 0.2,
+        "action": "Click",
+        "next": [
+            "ClickNextPage"
+        ]
+    },
+    "ClickNextPage": {
+        "recognition": "TemplateMatch",
+        "template": "NextPage.png",
+        "roi": [
+            198,
+            535,
+            180,
+            156
+        ],
+        "threshold": 0.2,
+        "action": "Click",
+        "next": [
+            "ShopGoToCity"
+        ]
+    },
+    //点击gou
+    "ShopGoToCity": {
+        "recognition": "TemplateMatch",
+        "template": "ShopGotoItem.png",
+        "roi": [
+            38,
+            203,
+            344,
+            75
+        ],
+        "threshold": 0.2,
+        "action": "Click",
+    }
+}

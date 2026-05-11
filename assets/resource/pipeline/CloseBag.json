@@ -1,0 +1,47 @@
+{
+    "ClickCloseBag": {
+        "recognition": "TemplateMatch",
+        "template": "CloseBag.png",
+        "roi": [
+            445,
+            61,
+            739,
+            558
+        ],
+        "threshold": 0.2,
+        "action": "Click"
+    },
+    "BagIsFull": {
+        "recognition": "TemplateMatch",
+        "template": "CloseBag.png",
+        "roi": [
+            445,
+            61,
+            739,
+            558
+        ],
+        "threshold": 0.2,
+        "action": "Click"
+    },
+    "MoveOnce": {
+        "recognition": "DirectHit",
+        "roi": [
+            40,
+            2,
+            502,
+            505
+        ],
+        "action": "Click"
+    },
+    //使用回城
+    "MoveGoTocityItem": {
+        "recognition": "DirectHit",
+        "roi": [
+            661,
+            508,
+            56,
+            57
+        ],
+        "action": "Click"
+    }
+}

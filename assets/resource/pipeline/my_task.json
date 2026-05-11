@@ -1,12 +1,14 @@
 {
-    "MyTask1": {},
-    "MyTask2": {},
-    "MyTask3": {},
-    "MyTask4": {
-        "recognition": "Custom",
-        "custom_recognition": "my_reco_222",
-        "action": "Custom",
-        "custom_action": "my_action_111"
-    },
-    "OcrTask": {}
+    "ClickSyBag": {
+        "recognition": "TemplateMatch",
+        "template": "bag.png",
+        "roi": [
+            820,
+            60,
+            140,
+            140
+        ],
+        "threshold": 0.2,
+        "action": "Click"
+    }
 }

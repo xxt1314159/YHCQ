@@ -1,0 +1,39 @@
+{
+    "ClickGoToAttack": {
+        "recognition": "TemplateMatch",
+        "template": "LxzNpc.png",
+        "threshold": 0.2,
+        "action": "Click",
+        "next": [
+            "GoToHuGongDong"
+        ]
+    },
+    "GoToHuGongDong": {
+        "recognition": "OCR",
+        "expected": [
+            "蜈蚣洞"
+        ],
+        "roi": [
+            157,
+            105,
+            133,
+            42
+        ],
+        "threshold": 0.2,
+        "action": "Click"
+    },
+    "StartAttack": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "AutoAcc.png"
+        ],
+        "roi": [
+            1043,
+            283,
+            158,
+            84
+        ],
+        "threshold": 0.2,
+        "action": "Click"
+    }
+}

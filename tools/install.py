@@ -1,16 +1,13 @@
 from pathlib import Path
 
+import json
 import shutil
 import sys
 
 try:
     import jsonc
-except ModuleNotFoundError as e:
-    raise ImportError(
-        "Missing dependency 'json-with-comments' (imported as 'jsonc').\n"
-        f"Install it with:\n  {sys.executable} -m pip install json-with-comments\n"
-        "Or add it to your project's requirements."
-    ) from e
+except ModuleNotFoundError:
+    jsonc = None
 
 from configure import configure_ocr_model
 
@@ -114,12 +111,26 @@ def install_resource():
     )
 
     with open(install_path / "interface.json", "r", encoding="utf-8") as f:
-        interface = jsonc.load(f)
+        if jsonc is not None:
+            interface = jsonc.load(f)
+        else:
+            interface = json.load(f)
 
     interface["version"] = version
+    interface["resource"] = [
+        {
+            "name": "default",
+            "label": "默认资源",
+            "description": "YHCQ 项目默认识别资源与 pipeline",
+            "path": ["./resource"],
+        }
+    ]
 
     with open(install_path / "interface.json", "w", encoding="utf-8") as f:
-        jsonc.dump(interface, f, ensure_ascii=False, indent=4)
+        if jsonc is not None:
+            jsonc.dump(interface, f, ensure_ascii=False, indent=4)
+        else:
+            json.dump(interface, f, ensure_ascii=False, indent=4)
 
 
 def install_chores():
@@ -139,6 +150,24 @@ def install_agent():
         install_path / "agent",
         dirs_exist_ok=True,
     )
+
+    interface_file = install_path / "interface.json"
+    with open(interface_file, "r", encoding="utf-8") as f:
+        interface = json.load(f)
+
+    if os_name == "win":
+        interface["agent"]["child_exec"] = "python"
+    elif os_name == "macos":
+        interface["agent"]["child_exec"] = "./python/bin/python3"
+    elif os_name == "linux":
+        interface["agent"]["child_exec"] = "python3"
+    else:
+        interface["agent"]["child_exec"] = "python"
+
+    interface["agent"]["child_args"] = ["./agent/main.py"]
+
+    with open(interface_file, "w", encoding="utf-8") as f:
+        json.dump(interface, f, ensure_ascii=False, indent=4)
 
 
 if __name__ == "__main__":

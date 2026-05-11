@@ -11,7 +11,5 @@ class MyCustomAction(CustomAction):
         context: Context,
         argv: CustomAction.RunArg,
     ) -> bool:
-
-        print("my_action_111 is running!")
-
+        print("my_action_111 called")
         return True
